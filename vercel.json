@@ -1,0 +1,1 @@
+{"version": 2, "name": "english-study", "builds": [{"src": "**/*.{html,css,js}", "use": "@vercel/static"}]}

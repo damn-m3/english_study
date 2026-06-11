@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语背诵助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📖 英语背诵助手</h1>
+        </header>
+
+        <!-- 导航标签 -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="units">单元管理</button>
+            <button class="tab-btn" data-tab="words">单词管理</button>
+            <button class="tab-btn" data-tab="quiz">开始测验</button>
+        </nav>
+
+        <!-- 单元管理 -->
+        <section id="tab-units" class="tab-content active">
+            <div class="panel">
+                <h2>单元管理</h2>
+                <div class="form-row">
+                    <input type="text" id="unit-name-input" placeholder="输入单元名称...">
+                    <button id="add-unit-btn" class="btn primary">添加单元</button>
+                </div>
+                <div class="unit-selector">
+                    <label for="unit-select">当前单元：</label>
+                    <select id="unit-select"></select>
+                </div>
+                <div class="unit-list-container">
+                    <h3>所有单元</h3>
+                    <ul id="unit-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 单词管理 -->
+        <section id="tab-words" class="tab-content">
+            <div class="panel">
+                <h2>单词管理</h2>
+                <div class="current-unit-badge">
+                    当前单元：<strong id="current-unit-label">未选择</strong>
+                    <span id="word-count" class="badge">0 个单词</span>
+                </div>
+
+                <div class="sub-section">
+                    <h3>添加单词</h3>
+                    <div class="form-row">
+                        <input type="text" id="word-en-input" placeholder="English">
+                        <input type="text" id="word-zh-input" placeholder="中文">
+                        <button id="add-word-btn" class="btn primary">添加</button>
+                    </div>
+                </div>
+
+                <div class="sub-section">
+                    <h3>批量导入</h3>
+                    <p class="hint">每行一个单词，格式：英文 - 中文 或 英文, 中文</p>
+                    <textarea id="batch-input" rows="6" placeholder="apple - 苹果&#10;book - 书&#10;cat, 猫"></textarea>
+                    <button id="batch-import-btn" class="btn primary">导入</button>
+                </div>
+
+                <div class="sub-section">
+                    <h3>单词列表</h3>
+                    <div class="word-list-header">
+                        <input type="text" id="word-search" placeholder="搜索单词...">
+                        <button id="clear-words-btn" class="btn danger small">清空当前单元</button>
+                    </div>
+                    <div id="word-list-container">
+                        <table id="word-table">
+                            <thead>
+                                <tr>
+                                    <th>英文</th>
+                                    <th>中文</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="word-table-body"></tbody>
+                        </table>
+                        <p id="empty-word-msg" class="empty-msg">暂无单词，请添加或导入。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测验 -->
+        <section id="tab-quiz" class="tab-content">
+            <div class="panel">
+                <h2>单词测验</h2>
+                <div class="quiz-config">
+                    <div class="form-row">
+                        <label for="quiz-direction">测验方向：</label>
+                        <select id="quiz-direction">
+                            <option value="en2zh">英翻中 (English → 中文)</option>
+                            <option value="zh2en">中翻英 (中文 → English)</option>
+                        </select>
+                        <button id="quiz-start-btn" class="btn primary">开始测验</button>
+                    </div>
+                </div>
+                <div id="quiz-area" class="quiz-area hidden">
+                    <div class="quiz-progress">
+                        进度：<span id="quiz-current">0</span> / <span id="quiz-total">0</span>
+                        <span id="quiz-score" class="badge score-badge">正确: 0</span>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-question" id="quiz-question">显示题目</div>
+                        <input type="text" id="quiz-answer" placeholder="输入答案...">
+                        <div class="quiz-actions">
+                            <button id="quiz-submit-btn" class="btn primary">提交答案</button>
+                            <button id="quiz-next-btn" class="btn secondary hidden">下一题</button>
+                        </div>
+                        <div id="quiz-result" class="quiz-result hidden"></div>
+                    </div>
+                    <div class="quiz-stats">
+                        <p>已答：<span id="quiz-answered">0</span> | 正确：<span id="quiz-correct" class="correct-text">0</span> | 错误：<span id="quiz-wrong" class="wrong-text">0</span></p>
+                        <p>正确率：<span id="quiz-rate">0%</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
