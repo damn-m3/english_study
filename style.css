@@ -399,6 +399,61 @@ select {
     font-weight: 600;
 }
 
+/* 测验结果详情列表 */
+.quiz-result-list {
+    margin-top: 16px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.quiz-result-list.hidden {
+    display: none;
+}
+
+.quiz-result-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.quiz-result-item.correct-item {
+    background: #e6f7e6;
+    border-left: 4px solid #2e7d32;
+}
+
+.quiz-result-item.wrong-item {
+    background: #fde8e8;
+    border-left: 4px solid #c62828;
+}
+
+.result-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.result-detail {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.result-question {
+    font-weight: 500;
+}
+
+.result-answer {
+    color: #666;
+    font-size: 13px;
+}
+
+.result-correct-ans {
+    color: #c62828;
+    font-size: 13px;
+}
+
 /* 响应式 */
 @media (max-width: 600px) {
     .container {

@@ -96,6 +96,7 @@ const quizAnswered = $('quiz-answered');
 const quizCorrect = $('quiz-correct');
 const quizWrong = $('quiz-wrong');
 const quizRate = $('quiz-rate');
+const quizResultList = $('quiz-result-list');
 
 // ============================================================
 // 工具函数
@@ -437,11 +438,33 @@ function startQuiz() {
         wrong: 0,
         isFinished: false,
         isSubmitted: false,
+        results: [], // 记录每道题的结果
     };
 
     quizArea.classList.remove('hidden');
     quizStartBtn.textContent = '重新开始';
     renderQuiz();
+}
+
+function renderResultList(results) {
+    quizResultList.classList.remove('hidden');
+    quizResultList.innerHTML = '<h3 style="margin-bottom:10px;color:#555;">答题详情</h3>';
+
+    results.forEach((r, i) => {
+        const item = document.createElement('div');
+        item.className = `quiz-result-item ${r.isCorrect ? 'correct-item' : 'wrong-item'}`;
+
+        const directionLabel = r.direction === 'en2zh' ? '英→中' : '中→英';
+        item.innerHTML = `
+            <span class="result-icon">${r.isCorrect ? '✅' : '❌'}</span>
+            <div class="result-detail">
+                <div class="result-question">#${i + 1} [${directionLabel}] ${escapeHtml(r.question)}</div>
+                <div class="result-answer">你的答案：${escapeHtml(r.userAnswer)}</div>
+                ${!r.isCorrect ? `<div class="result-correct-ans">正确答案：${escapeHtml(r.correctAnswer)}</div>` : ''}
+            </div>
+        `;
+        quizResultList.appendChild(item);
+    });
 }
 
 function updateStatsDisplay() {
@@ -479,8 +502,15 @@ function renderQuiz() {
         const rate = Math.round((state.correct / state.answered) * 100);
         quizResult.textContent = `测验结束！共 ${state.answered} 题，正确 ${state.correct} 题，正确率 ${rate}%`;
         quizResult.style.color = rate >= 70 ? '#2e7d32' : '#c62828';
+
+        // 渲染结果详情列表
+        renderResultList(state.results);
+
         return;
     }
+
+    // 非完成状态时隐藏结果列表
+    quizResultList.classList.add('hidden');
 
     const word = state.words[state.currentIndex];
     quizAnswer.disabled = false;
@@ -539,6 +569,15 @@ function submitAnswer() {
             quizResult.textContent = `❌ 错误！正确答案：${word.en}`;
         }
     }
+
+    // 记录每道题结果
+    state.results.push({
+        question: word.direction === 'en2zh' ? word.en : word.zh,
+        userAnswer: answer,
+        correctAnswer: word.direction === 'en2zh' ? word.zh : word.en,
+        isCorrect,
+        direction: word.direction,
+    });
 
     quizResult.classList.remove('hidden');
     quizSubmitBtn.classList.add('hidden');
